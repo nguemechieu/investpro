@@ -1,425 +1,66 @@
-08/06/2026 12:52:18 passing arg to libvncserver: -rfbport
-08/06/2026 12:52:18 passing arg to libvncserver: 5900
-08/06/2026 12:52:18 passing arg to libvncserver: -passwd
-08/06/2026 12:52:18 x11vnc version: 0.9.17 lastmod: 2025-04-11  pid: 21
-08/06/2026 12:52:18 Using X display :0
-08/06/2026 12:52:18 rootwin: 0x21f reswin: 0x800001 dpy: 0x559a7200
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 ------------------ USEFUL INFORMATION ------------------
-08/06/2026 12:52:18 X DAMAGE available on display, using it for polling hints.
-08/06/2026 12:52:18   To disable this behavior use: '-noxdamage'
-08/06/2026 12:52:18 
-08/06/2026 12:52:18   Most compositing window managers like 'compiz' or 'beryl'
-08/06/2026 12:52:18   cause X DAMAGE to fail, and so you may not see any screen
-08/06/2026 12:52:18   updates via VNC.  Either disable 'compiz' (recommended) or
-08/06/2026 12:52:18   supply the x11vnc '-noxdamage' command line option.
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 Wireframing: -wireframe mode is in effect for window moves.
-08/06/2026 12:52:18   If this yields undesired behavior (poor response, painting
-08/06/2026 12:52:18   errors, etc) it may be disabled:
-08/06/2026 12:52:18    - use '-nowf' to disable wireframing completely.
-08/06/2026 12:52:18    - use '-nowcr' to disable the Copy Rectangle after the
-08/06/2026 12:52:18      moved window is released in the new position.
-08/06/2026 12:52:18   Also see the -help entry for tuning parameters.
-08/06/2026 12:52:18   You can press 3 Alt_L's (Left "Alt" key) in a row to 
-08/06/2026 12:52:18   repaint the screen, also see the -fixscreen option for
-08/06/2026 12:52:18   periodic repaints.
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 XFIXES available on display, resetting cursor mode
-08/06/2026 12:52:18   to: '-cursor most'.
-08/06/2026 12:52:18   to disable this behavior use: '-cursor arrow'
-08/06/2026 12:52:18   or '-noxfixes'.
-08/06/2026 12:52:18 using XFIXES for cursor drawing.
-08/06/2026 12:52:18 GrabServer control via XTEST.
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 Scroll Detection: -scrollcopyrect mode is in effect to
-08/06/2026 12:52:18   use RECORD extension to try to detect scrolling windows
-08/06/2026 12:52:18   (induced by either user keystroke or mouse input).
-08/06/2026 12:52:18   If this yields undesired behavior (poor response, painting
-08/06/2026 12:52:18   errors, etc) it may be disabled via: '-noscr'
-08/06/2026 12:52:18   Also see the -help entry for tuning parameters.
-08/06/2026 12:52:18   You can press 3 Alt_L's (Left "Alt" key) in a row to 
-08/06/2026 12:52:18   repaint the screen, also see the -fixscreen option for
-08/06/2026 12:52:18   periodic repaints.
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 XKEYBOARD: number of keysyms per keycode 7 is greater
-08/06/2026 12:52:18   than 4 and 51 keysyms are mapped above 4.
-08/06/2026 12:52:18   Automatically switching to -xkb mode.
-08/06/2026 12:52:18   If this makes the key mapping worse you can
-08/06/2026 12:52:18   disable it with the "-noxkb" option.
-08/06/2026 12:52:18   Also, remember "-remap DEAD" for accenting characters.
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 X FBPM extension not supported.
-Xlib:  extension "DPMS" missing on display ":0".
-08/06/2026 12:52:18 X display is not capable of DPMS.
-08/06/2026 12:52:18 --------------------------------------------------------
-08/06/2026 12:52:18 
-08/06/2026 12:52:18 Default visual ID: 0x21
-08/06/2026 12:52:19 Read initial data from X display into framebuffer.
-08/06/2026 12:52:19 initialize_screen: fb_depth/fb_bpp/fb_Bpl 24/32/6120
-08/06/2026 12:52:19 WARNING: Width (1530) is not a multiple of 4. VncViewer has problems with that.
-08/06/2026 12:52:19 
-08/06/2026 12:52:19 X display :0 is 32bpp depth=24 true color
-08/06/2026 12:52:19 
-08/06/2026 12:52:19 Listening for VNC connections on TCP port 5900
-08/06/2026 12:52:19 Listening for VNC connections on TCP6 port 5900
-08/06/2026 12:52:19 listen6: bind: Address already in use
-08/06/2026 12:52:19 Not listening on IPv6 interface.
-08/06/2026 12:52:19 
-08/06/2026 12:52:19 Xinerama is present and active (e.g. multi-head).
-08/06/2026 12:52:19 Xinerama: number of sub-screens: 1
-08/06/2026 12:52:19 Xinerama: no blackouts needed (only one sub-screen)
-08/06/2026 12:52:19 
-08/06/2026 12:52:19 fb read rate: 789 MB/sec
-08/06/2026 12:52:19 fast read: reset -wait  ms to: 10
-08/06/2026 12:52:19 fast read: reset -defer ms to: 10
-08/06/2026 12:52:19 The X server says there are 10 mouse buttons.
-08/06/2026 12:52:19 screen setup finished.
-08/06/2026 12:52:19 
+15/11/2026 18:47:55 passing arg to libvncserver: -rfbport
+15/11/2026 18:47:55 passing arg to libvncserver: 5900
+15/11/2026 18:47:55 passing arg to libvncserver: -passwd
+15/11/2026 18:47:55 x11vnc version: 0.9.17 lastmod: 2025-04-11  pid: 18
+15/11/2026 18:47:55 XOpenDisplay(":0") failed.
+15/11/2026 18:47:55 Trying again with XAUTHLOCALHOSTNAME=localhost ...
 
-The VNC desktop is:      e6f470cad6f5:0
+15/11/2026 18:47:55 ***************************************
+15/11/2026 18:47:55 *** XOpenDisplay failed (:0)
 
-******************************************************************************
-Have you tried the x11vnc '-ncache' VNC client-side pixel caching feature yet?
+*** x11vnc was unable to open the X DISPLAY: ":0", it cannot continue.
+*** There may be "Xlib:" error messages above with details about the failure.
 
-The scheme stores pixel data offscreen on the VNC viewer side for faster
-retrieval.  It should work with any VNC viewer.  Try it by running:
+Some tips and guidelines:
 
-    x11vnc -ncache 10 ...
+** An X server (the one you wish to view) must be running before x11vnc is
+   started: x11vnc does not start the X server.  (however, see the -create
+   option if that is what you really want).
 
-One can also add -ncache_cr for smooth 'copyrect' window motion.
-More info: http://www.karlrunge.com/x11vnc/faq.html#faq-client-caching
+** You must use -display <disp>, -OR- set and export your $DISPLAY
+   environment variable to refer to the display of the desired X server.
+ - Usually the display is simply ":0" (in fact x11vnc uses this if you forget
+   to specify it), but in some multi-user situations it could be ":1", ":2",
+   or even ":137".  Ask your administrator or a guru if you are having
+   difficulty determining what your X DISPLAY is.
 
-08/06/2026 12:52:24 Got connection from client 127.0.0.1
-08/06/2026 12:52:24   0 other clients
-08/06/2026 12:52:24 Normal socket connection
-08/06/2026 12:52:24 Disabled X server key autorepeat.
-08/06/2026 12:52:24   to force back on run: 'xset r on' (3 times)
-08/06/2026 12:52:24 incr accepted_client=1 for 127.0.0.1:44540  sock=10
-08/06/2026 12:52:24 Client Protocol Version 3.8
-08/06/2026 12:52:24 Protocol version sent 3.8, using 3.8
-08/06/2026 12:52:24 rfbProcessClientSecurityType: executing handler for type 2
-08/06/2026 12:52:24 copy_tiles: allocating first_line at size 49
-08/06/2026 12:52:25 Pixel format for client 127.0.0.1:
-08/06/2026 12:52:25   32 bpp, depth 24, little endian
-08/06/2026 12:52:25   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-08/06/2026 12:52:25 Using image quality level 6 for client 127.0.0.1
-08/06/2026 12:52:25 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-08/06/2026 12:52:25 Using compression level 2 for client 127.0.0.1
-08/06/2026 12:52:25 Enabling NewFBSize protocol extension for client 127.0.0.1
-08/06/2026 12:52:25 Enabling LastRect protocol extension for client 127.0.0.1
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-08/06/2026 12:52:25 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-08/06/2026 12:52:25 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-08/06/2026 12:52:25 Enabling full-color cursor updates for client 127.0.0.1
-08/06/2026 12:52:25 Using tight encoding for client 127.0.0.1
-08/06/2026 12:52:25 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-08/06/2026 12:52:25 client 1 network rate 3470.4 KB/sec (459580.2 eff KB/sec)
-08/06/2026 12:52:25 client 1 latency:  1.9 ms
-08/06/2026 12:52:25 dt1: 0.0066, dt2: 0.0056 dt3: 0.0019 bytes: 38831
-08/06/2026 12:52:25 link_rate: LR_LAN - 1 ms, 3470 KB/s
-08/06/2026 12:52:25 client_set_net: 127.0.0.1  0.0022
-08/06/2026 12:52:25 created   xdamage object: 0x800034
-08/06/2026 12:52:33 created selwin: 0x800035
-08/06/2026 12:52:33 called initialize_xfixes()
-08/06/2026 12:57:25 idle keyboard:   turning X autorepeat back on.
-08/06/2026 13:40:08 client_count: 0
-08/06/2026 13:40:08 Client 127.0.0.1 gone
-08/06/2026 13:40:08 Statistics             events    Transmit/ RawEquiv ( saved)
-08/06/2026 13:40:08  ServerCutText       :      1 |         8/        8 (  0.0%)
-08/06/2026 13:40:09  FramebufferUpdate   :   7801 |         0/        0 (  0.0%)
-08/06/2026 13:40:09  LastRect            :      6 |        72/       72 (  0.0%)
-08/06/2026 13:40:09  tight               :   8628 |   7460468/ 42764036 ( 82.6%)
-08/06/2026 13:40:09  RichCursor          :      4 |      8574/     8574 (  0.0%)
-08/06/2026 13:40:09  ExtendedDesktopSize :      1 |        32/       32 (  0.0%)
-08/06/2026 13:40:09  TOTALS              :  16441 |   7469154/ 42772722 ( 82.5%)
-08/06/2026 13:40:09 Statistics             events    Received/ RawEquiv ( saved)
-08/06/2026 13:40:09  FramebufferUpdate   :   7803 |     78030/    78030 (  0.0%)
-08/06/2026 13:40:09  SetEncodings        :      1 |       104/      104 (  0.0%)
-08/06/2026 13:40:09  SetPixelFormat      :      1 |        20/       20 (  0.0%)
-08/06/2026 13:40:09  TOTALS              :   7805 |     78154/    78154 (  0.0%)
-08/06/2026 13:40:09 destroyed xdamage object: 0x800034
-08/06/2026 13:40:18 Got connection from client 127.0.0.1
-08/06/2026 13:40:19   0 other clients
-08/06/2026 13:40:19 webSocketsHandshake: unknown connection error
-08/06/2026 13:40:19 Client 127.0.0.1 gone
-08/06/2026 13:40:19 Statistics             events    Transmit/ RawEquiv ( saved)
-08/06/2026 13:40:19  TOTALS              :      0 |         0/        0 (  0.0%)
-08/06/2026 13:40:19 Statistics             events    Received/ RawEquiv ( saved)
-08/06/2026 13:40:19  TOTALS              :      0 |         0/        0 (  0.0%)
-09/06/2026 01:42:33 Got connection from client 127.0.0.1
-09/06/2026 01:42:33   0 other clients
-09/06/2026 01:42:33 Normal socket connection
-09/06/2026 01:42:33 Disabled X server key autorepeat.
-09/06/2026 01:42:33   to force back on run: 'xset r on' (3 times)
-09/06/2026 01:42:33 incr accepted_client=2 for 127.0.0.1:60346  sock=10
-09/06/2026 01:42:33 Client Protocol Version 3.8
-09/06/2026 01:42:34 Protocol version sent 3.8, using 3.8
-09/06/2026 01:42:34 rfbProcessClientSecurityType: executing handler for type 2
-09/06/2026 01:42:34 active keyboard: turning X autorepeat off.
-09/06/2026 01:42:34 created   xdamage object: 0x800036
-09/06/2026 01:42:39 client_set_net: 127.0.0.1  0.0029
-09/06/2026 01:42:49 Pixel format for client 127.0.0.1:
-09/06/2026 01:42:49   32 bpp, depth 24, little endian
-09/06/2026 01:42:49   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-09/06/2026 01:42:49 Using image quality level 6 for client 127.0.0.1
-09/06/2026 01:42:49 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-09/06/2026 01:42:49 Using compression level 2 for client 127.0.0.1
-09/06/2026 01:42:49 Enabling NewFBSize protocol extension for client 127.0.0.1
-09/06/2026 01:42:49 Enabling LastRect protocol extension for client 127.0.0.1
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-09/06/2026 01:42:49 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-09/06/2026 01:42:49 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-09/06/2026 01:42:49 Enabling full-color cursor updates for client 127.0.0.1
-09/06/2026 01:42:49 Using tight encoding for client 127.0.0.1
-09/06/2026 01:42:50 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-09/06/2026 01:47:34 idle keyboard:   turning X autorepeat back on.
-09/06/2026 02:50:13 client_count: 0
-09/06/2026 02:50:13 Client 127.0.0.1 gone
-09/06/2026 02:50:14 Statistics             events    Transmit/ RawEquiv ( saved)
-09/06/2026 02:50:14  FramebufferUpdate   :   9381 |         0/        0 (  0.0%)
-09/06/2026 02:50:15  LastRect            :      1 |        12/       12 (  0.0%)
-09/06/2026 02:50:15  tight               :  10140 |   8348271/ 36799632 ( 77.3%)
-09/06/2026 02:50:15  RichCursor          :      1 |      2400/     2400 (  0.0%)
-09/06/2026 02:50:15  ExtendedDesktopSize :      1 |        32/       32 (  0.0%)
-09/06/2026 02:50:15  TOTALS              :  19524 |   8350715/ 36802076 ( 77.3%)
-09/06/2026 02:50:15 Statistics             events    Received/ RawEquiv ( saved)
-09/06/2026 02:50:15  FramebufferUpdate   :   9382 |     93820/    93820 (  0.0%)
-09/06/2026 02:50:15  SetEncodings        :      1 |       104/      104 (  0.0%)
-09/06/2026 02:50:15  SetPixelFormat      :      1 |        20/       20 (  0.0%)
-09/06/2026 02:50:15  TOTALS              :   9384 |     93944/    93944 (  0.0%)
-09/06/2026 02:50:15 destroyed xdamage object: 0x800036
-09/06/2026 23:28:41 Got connection from client 127.0.0.1
-09/06/2026 23:28:41   0 other clients
-09/06/2026 23:28:41 Normal socket connection
-09/06/2026 23:28:41 Disabled X server key autorepeat.
-09/06/2026 23:28:41   to force back on run: 'xset r on' (3 times)
-09/06/2026 23:28:41 incr accepted_client=3 for 127.0.0.1:42656  sock=10
-09/06/2026 23:28:42 active keyboard: turning X autorepeat off.
-09/06/2026 23:28:42 created   xdamage object: 0x800037
-09/06/2026 23:29:19 Client Protocol Version 3.8
-09/06/2026 23:29:19 Protocol version sent 3.8, using 3.8
-09/06/2026 23:29:19 rfbProcessClientSecurityType: executing handler for type 2
-09/06/2026 23:29:20 client_set_net: 127.0.0.1  0.0026
-09/06/2026 23:29:20 Pixel format for client 127.0.0.1:
-09/06/2026 23:29:20   32 bpp, depth 24, little endian
-09/06/2026 23:29:20   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-09/06/2026 23:29:20 Using image quality level 6 for client 127.0.0.1
-09/06/2026 23:29:20 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-09/06/2026 23:29:20 Using compression level 2 for client 127.0.0.1
-09/06/2026 23:29:20 Enabling NewFBSize protocol extension for client 127.0.0.1
-09/06/2026 23:29:20 Enabling LastRect protocol extension for client 127.0.0.1
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-09/06/2026 23:29:20 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-09/06/2026 23:29:20 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-09/06/2026 23:29:20 Enabling full-color cursor updates for client 127.0.0.1
-09/06/2026 23:29:20 Using tight encoding for client 127.0.0.1
-09/06/2026 23:29:21 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-09/06/2026 23:33:42 idle keyboard:   turning X autorepeat back on.
-09/06/2026 23:36:35 Got connection from client 127.0.0.1
-09/06/2026 23:36:35   1 other clients
-09/06/2026 23:36:35 Normal socket connection
-09/06/2026 23:36:35 incr accepted_client=4 for 127.0.0.1:53630  sock=11
-09/06/2026 23:36:35 Client Protocol Version 3.8
-09/06/2026 23:36:36 Protocol version sent 3.8, using 3.8
-09/06/2026 23:36:36 rfbProcessClientSecurityType: executing handler for type 2
-09/06/2026 23:36:36 active keyboard: turning X autorepeat off.
-09/06/2026 23:36:44 authProcessClientMessage: authentication failed from 127.0.0.1
-09/06/2026 23:36:44 rfbAuthProcessClientMessage: password check failed
-09/06/2026 23:36:44 rfbClientSendString("password check failed!")
-09/06/2026 23:36:44 client_count: 1
-09/06/2026 23:36:44 Client 127.0.0.1 gone
-09/06/2026 23:36:44 Statistics             events    Transmit/ RawEquiv ( saved)
-09/06/2026 23:36:44  TOTALS              :      0 |         0/        0 (  0.0%)
-09/06/2026 23:36:44 Statistics             events    Received/ RawEquiv ( saved)
-09/06/2026 23:36:44  TOTALS              :      0 |         0/        0 (  0.0%)
-09/06/2026 23:36:49 Got connection from client 127.0.0.1
-09/06/2026 23:36:49   1 other clients
-09/06/2026 23:36:49 Normal socket connection
-09/06/2026 23:36:50 incr accepted_client=5 for 127.0.0.1:46974  sock=11
-09/06/2026 23:36:50 Client Protocol Version 3.8
-09/06/2026 23:36:50 Protocol version sent 3.8, using 3.8
-09/06/2026 23:36:50 rfbProcessClientSecurityType: executing handler for type 2
-09/06/2026 23:37:08 Pixel format for client 127.0.0.1:
-09/06/2026 23:37:09   32 bpp, depth 24, little endian
-09/06/2026 23:37:09   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-09/06/2026 23:37:09 client_set_net: 127.0.0.1  0.0004
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-09/06/2026 23:37:09 Using image quality level 6 for client 127.0.0.1
-09/06/2026 23:37:09 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-09/06/2026 23:37:09 Using compression level 2 for client 127.0.0.1
-09/06/2026 23:37:09 Enabling NewFBSize protocol extension for client 127.0.0.1
-09/06/2026 23:37:09 Enabling LastRect protocol extension for client 127.0.0.1
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-09/06/2026 23:37:09 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-09/06/2026 23:37:09 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-09/06/2026 23:37:09 Enabling full-color cursor updates for client 127.0.0.1
-09/06/2026 23:37:09 Using tight encoding for client 127.0.0.1
-09/06/2026 23:37:09 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-09/06/2026 23:37:11 client 5 network rate 341.9 KB/sec (14484.6 eff KB/sec)
-09/06/2026 23:37:11 client 5 latency:  9.3 ms
-09/06/2026 23:37:11 dt1: 0.1030, dt2: 0.2569 dt3: 0.0093 bytes: 121460
-09/06/2026 23:37:11 link_rate: LR_LAN - 9 ms, 341 KB/s
-09/06/2026 23:42:25 idle keyboard:   turning X autorepeat back on.
-10/06/2026 00:00:00 client 3 network rate 61.4 KB/sec (786.6 eff KB/sec)
-10/06/2026 00:00:00 client 3 latency:  4.2 ms
-10/06/2026 00:00:00 dt1: 0.0048, dt2: 0.2436 dt3: 0.0042 bytes: 15119
-10/06/2026 00:00:00 link_rate: LR_LAN - 9 ms, 341 KB/s
-10/06/2026 00:03:28 Got connection from client 127.0.0.1
-10/06/2026 00:03:28   2 other clients
-10/06/2026 00:03:28 Normal socket connection
-10/06/2026 00:03:28 incr accepted_client=6 for 127.0.0.1:60310  sock=12
-10/06/2026 00:03:28 Client Protocol Version 3.8
-10/06/2026 00:03:28 Protocol version sent 3.8, using 3.8
-10/06/2026 00:03:28 increased wireframe timeouts for slow network connection.
-10/06/2026 00:03:28 netrate: 61 KB/sec, latency: 9 ms
-10/06/2026 00:03:28 rfbProcessClientSecurityType: executing handler for type 2
-10/06/2026 00:03:29 active keyboard: turning X autorepeat off.
-10/06/2026 00:08:29 idle keyboard:   turning X autorepeat back on.
-10/06/2026 00:26:08 client_count: 2
-10/06/2026 00:26:08 Client 127.0.0.1 gone
-10/06/2026 00:26:08 Statistics             events    Transmit/ RawEquiv ( saved)
-10/06/2026 00:26:08  FramebufferUpdate   :   4300 |         0/        0 (  0.0%)
-10/06/2026 00:26:08  LastRect            :      3 |        36/       36 (  0.0%)
-10/06/2026 00:26:08  tight               :   5377 |   3069047/ 15531468 ( 80.2%)
-10/06/2026 00:26:08  RichCursor          :     16 |     38400/    38400 (  0.0%)
-10/06/2026 00:26:08  ExtendedDesktopSize :      1 |        32/       32 (  0.0%)
-10/06/2026 00:26:08  TOTALS              :   9697 |   3107515/ 15569936 ( 80.0%)
-10/06/2026 00:26:08 Statistics             events    Received/ RawEquiv ( saved)
-10/06/2026 00:26:08  FramebufferUpdate   :   4302 |     43020/    43020 (  0.0%)
-10/06/2026 00:26:08  SetEncodings        :      1 |       104/      104 (  0.0%)
-10/06/2026 00:26:08  SetPixelFormat      :      1 |        20/       20 (  0.0%)
-10/06/2026 00:26:08  TOTALS              :   4304 |     43144/    43144 (  0.0%)
-10/06/2026 00:26:09 Got connection from client 127.0.0.1
-10/06/2026 00:26:09   2 other clients
-10/06/2026 00:26:09 Normal socket connection
-10/06/2026 00:26:09 incr accepted_client=7 for 127.0.0.1:47390  sock=10
-10/06/2026 00:26:09 Client Protocol Version 3.8
-10/06/2026 00:26:09 Protocol version sent 3.8, using 3.8
-10/06/2026 00:26:09 rfbProcessClientSecurityType: executing handler for type 2
-10/06/2026 00:26:11 active keyboard: turning X autorepeat off.
-10/06/2026 00:26:15 Pixel format for client 127.0.0.1:
-10/06/2026 00:26:15   32 bpp, depth 24, little endian
-10/06/2026 00:26:15   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-10/06/2026 00:26:15 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-10/06/2026 00:26:15 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-10/06/2026 00:26:15 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-10/06/2026 00:26:15 Using image quality level 6 for client 127.0.0.1
-10/06/2026 00:26:15 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-10/06/2026 00:26:15 Using compression level 2 for client 127.0.0.1
-10/06/2026 00:26:15 Enabling NewFBSize protocol extension for client 127.0.0.1
-10/06/2026 00:26:16 Enabling LastRect protocol extension for client 127.0.0.1
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-10/06/2026 00:26:16 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-10/06/2026 00:26:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-10/06/2026 00:26:16 Enabling full-color cursor updates for client 127.0.0.1
-10/06/2026 00:26:16 Using tight encoding for client 127.0.0.1
-10/06/2026 00:26:16 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-10/06/2026 00:26:16 client 7 network rate 483.6 KB/sec (20807.4 eff KB/sec)
-10/06/2026 00:26:16 client 7 latency:  0.9 ms
-10/06/2026 00:26:16 dt1: 0.1584, dt2: 0.0893 dt3: 0.0009 bytes: 119583
-10/06/2026 00:26:16 link_rate: LR_LAN - 9 ms, 341 KB/s
-10/06/2026 00:26:34 Got connection from client 127.0.0.1
-10/06/2026 00:26:34   3 other clients
-10/06/2026 00:26:34 Normal socket connection
-10/06/2026 00:26:34 incr accepted_client=8 for 127.0.0.1:54254  sock=13
-10/06/2026 00:26:34 Client Protocol Version 3.8
-10/06/2026 00:26:34 Protocol version sent 3.8, using 3.8
-10/06/2026 00:26:34 rfbProcessClientSecurityType: executing handler for type 2
-10/06/2026 00:26:34 client_count: 3
-10/06/2026 00:26:34 Client 127.0.0.1 gone
-10/06/2026 00:26:34 Statistics             events    Transmit/ RawEquiv ( saved)
-10/06/2026 00:26:34  TOTALS              :      0 |         0/        0 (  0.0%)
-10/06/2026 00:26:34 Statistics             events    Received/ RawEquiv ( saved)
-10/06/2026 00:26:34  TOTALS              :      0 |         0/        0 (  0.0%)
-10/06/2026 00:31:35 idle keyboard:   turning X autorepeat back on.
-10/06/2026 01:03:39 Pixel format for client 127.0.0.1:
-10/06/2026 01:03:39   32 bpp, depth 24, little endian
-10/06/2026 01:03:39   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
-10/06/2026 01:03:39 client_set_net: 127.0.0.1  0.0147
-10/06/2026 01:03:39 client_set_net: 127.0.0.1  0.0002
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000032)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x00000015)
-10/06/2026 01:03:39 Using image quality level 6 for client 127.0.0.1
-10/06/2026 01:03:39 Using JPEG subsampling 0, Q79 for client 127.0.0.1
-10/06/2026 01:03:39 Using compression level 2 for client 127.0.0.1
-10/06/2026 01:03:39 Enabling NewFBSize protocol extension for client 127.0.0.1
-10/06/2026 01:03:39 Enabling LastRect protocol extension for client 127.0.0.1
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFB)
-10/06/2026 01:03:39 Enabling ExtDesktopSize protocol extension for client 127.0.0.1
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECD)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC4)
-10/06/2026 01:03:39 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0x574D5664)
-10/06/2026 01:03:39 Enabling full-color cursor updates for client 127.0.0.1
-10/06/2026 01:03:39 Using tight encoding for client 127.0.0.1
-10/06/2026 01:03:39 Sending rfbEncodingExtDesktopSize for size (1530x840) 
-10/06/2026 01:12:18 client_count: 2
-10/06/2026 01:12:18 Client 127.0.0.1 gone
-10/06/2026 01:12:18 Statistics             events    Transmit/ RawEquiv ( saved)
-10/06/2026 01:12:18  FramebufferUpdate   :    345 |         0/        0 (  0.0%)
-10/06/2026 01:12:18  LastRect            :      1 |        12/       12 (  0.0%)
-10/06/2026 01:12:18  tight               :    704 |    334106/  5991516 ( 94.4%)
-10/06/2026 01:12:18  RichCursor          :      8 |     19200/    19200 (  0.0%)
-10/06/2026 01:12:18  ExtendedDesktopSize :      1 |        32/       32 (  0.0%)
-10/06/2026 01:12:18  TOTALS              :   1059 |    353350/  6010760 ( 94.1%)
-10/06/2026 01:12:18 Statistics             events    Received/ RawEquiv ( saved)
-10/06/2026 01:12:18  PointerEvent        :    108 |       648/      648 (  0.0%)
-10/06/2026 01:12:18  FramebufferUpdate   :    346 |      3460/     3460 (  0.0%)
-10/06/2026 01:12:18  SetEncodings        :      1 |       104/      104 (  0.0%)
-10/06/2026 01:12:18  SetPixelFormat      :      1 |        20/       20 (  0.0%)
-10/06/2026 01:12:18  TOTALS              :    456 |      4232/     4232 (  0.0%)
-10/06/2026 01:12:25 client_count: 1
-10/06/2026 01:12:25 Client 127.0.0.1 gone
-10/06/2026 01:12:25 Statistics             events    Transmit/ RawEquiv ( saved)
-10/06/2026 01:12:25  FramebufferUpdate   :   2869 |         0/        0 (  0.0%)
-10/06/2026 01:12:25  LastRect            :      1 |        12/       12 (  0.0%)
-10/06/2026 01:12:25  tight               :   4221 |   1877320/ 11581500 ( 83.8%)
-10/06/2026 01:12:25  RichCursor          :     22 |     52800/    52800 (  0.0%)
-10/06/2026 01:12:25  ExtendedDesktopSize :      1 |        32/       32 (  0.0%)
-10/06/2026 01:12:25  TOTALS              :   7114 |   1930164/ 11634344 ( 83.4%)
-10/06/2026 01:12:25 Statistics             events    Received/ RawEquiv ( saved)
-10/06/2026 01:12:25  PointerEvent        :    272 |      1632/     1632 (  0.0%)
-10/06/2026 01:12:26  FramebufferUpdate   :   2870 |     28700/    28700 (  0.0%)
-10/06/2026 01:12:27  SetEncodings        :      1 |       104/      104 (  0.0%)
-10/06/2026 01:12:27  SetPixelFormat      :      1 |        20/       20 (  0.0%)
-10/06/2026 01:12:27  TOTALS              :   3144 |     30456/    30456 (  0.0%)
+** Next, you need to have sufficient permissions (Xauthority) 
+   to connect to the X DISPLAY.   Here are some Tips:
+
+ - Often, you just need to run x11vnc as the user logged into the X session.
+   So make sure to be that user when you type x11vnc.
+ - Being root is usually not enough because the incorrect MIT-MAGIC-COOKIE
+   file may be accessed.  The cookie file contains the secret key that
+   allows x11vnc to connect to the desired X DISPLAY.
+ - You can explicitly indicate which MIT-MAGIC-COOKIE file should be used
+   by the -auth option, e.g.:
+       x11vnc -auth /home/someuser/.Xauthority -display :0
+       x11vnc -auth /tmp/.gdmzndVlR -display :0
+   you must have read permission for the auth file.
+   See also '-auth guess' and '-findauth' discussed below.
+
+** If NO ONE is logged into an X session yet, but there is a greeter login
+   program like "gdm", "kdm", "xdm", or "dtlogin" running, you will need
+   to find and use the raw display manager MIT-MAGIC-COOKIE file.
+   Some examples for various display managers:
+
+     gdm:     -auth /var/gdm/:0.Xauth
+              -auth /var/lib/gdm/:0.Xauth
+     kdm:     -auth /var/lib/kdm/A:0-crWk72
+              -auth /var/run/xauth/A:0-crWk72
+     xdm:     -auth /var/lib/xdm/authdir/authfiles/A:0-XQvaJk
+     dtlogin: -auth /var/dt/A:0-UgaaXa
+
+   Sometimes the command "ps wwwwaux | grep auth" can reveal the file location.
+
+   Starting with x11vnc 0.9.9 you can have it try to guess by using:
+
+              -auth guess
+
+   (see also the x11vnc -findauth option.)
+
+   Only root will have read permission for the file, and so x11vnc must be run
+   as root (or copy it).  The random characters in the filenames will of course
+   change and the directory the cookie file resides in is system dependent.
+
+See also: http://www.karlrunge.com/x11vnc/faq.html

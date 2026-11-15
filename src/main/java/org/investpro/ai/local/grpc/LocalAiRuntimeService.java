@@ -49,7 +49,8 @@ public class LocalAiRuntimeService implements AiReasoningService, AutoCloseable 
         String host = AppConfig.get(AppConfigKeys.AI_LOCAL_GRPC_HOST, "127.0.0.1");
         int port = AppConfig.getInt(AppConfigKeys.AI_LOCAL_GRPC_PORT, 8010);
         long timeoutMs = AppConfig.getLong(AppConfigKeys.AI_LOCAL_GRPC_TIMEOUT_MS, 1500L);
-        return new LocalAiRuntimeService(new PythonAiGrpcClient(host, port, timeoutMs));
+        return new LocalAiRuntimeService(new
+                PythonAiGrpcClient(host, port, timeoutMs));
     }
 
     public static boolean isGrpcAdvisoryEnabled() {

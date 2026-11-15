@@ -164,4 +164,76 @@
     "enabled" : true
   } ],
   "marketCompatibility" : [ "ALL" ]
+}, {
+  "name" : "masterbot",
+  "baseName" : "masterbot",
+  "parameters" : {
+    "rsiPeriod" : 14,
+    "emaFast" : 20,
+    "emaSlow" : 50,
+    "atrPeriod" : 14,
+    "breakoutLookback" : 20,
+    "oversoldThreshold" : 35.0,
+    "overboughtThreshold" : 65.0,
+    "minConfidence" : 0.55,
+    "signalAmount" : 1.0
+  },
+  "rules" : [ {
+    "id" : "1face13b-71cf-4673-9176-f9ca82b7b280",
+    "ruleSource" : "INDICATOR",
+    "signalType" : "BUY",
+    "indicator" : "OPEN",
+    "candlePattern" : null,
+    "timeframe" : "W1",
+    "parameters" : { },
+    "conditions" : [ ],
+    "enabled" : true
+  }, {
+    "id" : "5438477b-b184-404c-9fd7-762a8ec1ee25",
+    "ruleSource" : "INDICATOR",
+    "signalType" : "BUY",
+    "indicator" : "EMA",
+    "candlePattern" : null,
+    "timeframe" : "W1",
+    "parameters" : {
+      "period" : "20"
+    },
+    "conditions" : [ ],
+    "enabled" : true
+  }, {
+    "id" : "c09d8bac-d79f-448e-844d-c9c6c33b3cd2",
+    "ruleSource" : "INDICATOR",
+    "signalType" : "SELL",
+    "indicator" : "CLOSE",
+    "candlePattern" : null,
+    "timeframe" : "W1",
+    "parameters" : { },
+    "conditions" : [ ],
+    "enabled" : true
+  }, {
+    "id" : "70662765-1264-4f8c-b4d2-8e05ecd33b8b",
+    "ruleSource" : "INDICATOR",
+    "signalType" : "BUY",
+    "indicator" : "HMA",
+    "candlePattern" : null,
+    "timeframe" : "W1",
+    "parameters" : {
+      "period" : "20"
+    },
+    "conditions" : [ ],
+    "enabled" : true
+  }, {
+    "id" : "3a72ce35-a3fe-4477-ba73-25a3143559c3",
+    "ruleSource" : "INDICATOR",
+    "signalType" : "SELL",
+    "indicator" : "HISTORICAL_VOLATILITY",
+    "candlePattern" : null,
+    "timeframe" : "W1",
+    "parameters" : {
+      "period" : "20"
+    },
+    "conditions" : [ ],
+    "enabled" : true
+  } ],
+  "marketCompatibility" : [ "ALL" ]
 } ]

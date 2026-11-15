@@ -15,7 +15,10 @@ echo "DISPLAY=$DISPLAY"
 echo "GEOMETRY=$GEOMETRY"
 echo "DEPTH=$DEPTH"
 
-mkdir -p /app/logs
+mkdir -p /app/logs /app/data /app/output
+if [ ! -e /app/data/investpro_db.sql ]; then
+  cp /app/investpro_db.seed /app/data/investpro_db.sql
+fi
 
 # Clean up stale X11 lock files from previous runs
 rm -f /tmp/.X*-lock 2>/dev/null || true
@@ -37,12 +40,14 @@ sleep 1
 echo "Starting autocutsel (clipboard sync)..."
 
 # Standard clipboard used by Ctrl+C / Ctrl+V
-autocutsel -selection CLIPBOARD -fork \
-  >/app/logs/autocutsel-clipboard.log 2>/app/logs/autocutsel-clipboard.err.log || true
+autocutsel -selection CLIPBOARD \
+  >/app/logs/autocutsel-clipboard.log 2>/app/logs/autocutsel-clipboard.err.log &
+CLIPBOARD_PID=$!
 
 # X11 primary selection
-autocutsel -selection PRIMARY -fork \
-  >/app/logs/autocutsel-primary.log 2>/app/logs/autocutsel-primary.err.log || true
+autocutsel -selection PRIMARY \
+  >/app/logs/autocutsel-primary.log 2>/app/logs/autocutsel-primary.err.log &
+PRIMARY_PID=$!
 
 sleep 1
 
@@ -84,7 +89,7 @@ java $JAVA_OPTS \
   -cp "/app/investpro.jar:/app/lib/*" \
   --module-path "$JAVAFX_MODULE_PATH" \
   --add-modules javafx.controls,javafx.fxml,javafx.swing,javafx.base,javafx.graphics \
-  org.investpro.InvestPro \
+  org.investpro.InvestProLauncher \
   2>&1 | tee /app/logs/investpro.log
 
 APP_EXIT_CODE=${PIPESTATUS[0]}
@@ -92,7 +97,7 @@ APP_EXIT_CODE=${PIPESTATUS[0]}
 echo "InvestPro exited with code $APP_EXIT_CODE"
 
 echo "Stopping background services..."
-kill "$NOVNC_PID" "$X11VNC_PID" "$FLUXBOX_PID" "$XVFB_PID" 2>/dev/null || true
+kill "$NOVNC_PID" "$X11VNC_PID" "$FLUXBOX_PID" "$XVFB_PID" "$CLIPBOARD_PID" "$PRIMARY_PID" 2>/dev/null || true
 pkill autocutsel 2>/dev/null || true
 
 exit "$APP_EXIT_CODE"

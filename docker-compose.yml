@@ -1,92 +1,74 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: investpro-postgres
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
     environment:
-      POSTGRES_DB: investpro
-      POSTGRES_USER: investpro
-      POSTGRES_PASSWORD: investpro123
-      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+      AI_LOCAL_HOST: 0.0.0.0
+      AI_LOCAL_PORT: "8010"
+      AI_LOCAL_WORKERS: "4"
+    expose:
+      - "8010"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U investpro -d investpro"]
-      interval: 10s
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 8010), 3); s.close()"]
+      interval: 30s
       timeout: 5s
-      retries: 10
-      start_period: 10s
-    networks:
-      - investpro-network
+      retries: 3
+      start_period: 30s
     restart: unless-stopped
 
   investpro-app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: investpro-app
-
-    # Load API keys and secrets from .env (gitignored, never committed)
     env_file:
       - path: .env
         required: false
-
     environment:
       APP_NAME: InvestPro
       APP_ENV: docker
       APP_DEBUG: "false"
       APP_TIMEZONE: America/New_York
-
-      # Database — overrides .env values so the Docker service name is used as host
-      DB_DIALECT: postgresql
-      DB_HOST: postgres
-      DB_PORT: "5432"
-      DB_NAME: investpro
-      DB_USERNAME: investpro
-      DB_PASSWORD: investpro123
-
+      AI_LOCAL_GRPC_ENABLED: "true"
+      AI_LOCAL_GRPC_HOST: ai-service
+      AI_LOCAL_GRPC_PORT: "8010"
       DISPLAY: ":0"
-      GEOMETRY: "1530x840"
+      GEOMETRY: 1530x840
       DEPTH: "24"
-      VNC_PASSWORD: investpro
-
+      VNC_PASSWORD: ${VNC_PASSWORD:?Set VNC_PASSWORD in .env}
       JAVA_OPTS: "-Xmx2g -Xms512m -Djava.awt.headless=false -Dprism.order=sw -Dprism.verbose=false"
-
       DEFAULT_EXCHANGE: OANDA
       DEFAULT_MARKET_TYPE: FOREX
       DEFAULT_ACCOUNT_MODE: PAPER
       DEFAULT_TRADE_PAIR: EUR/USD
-
       AUTO_TRADING_ENABLED: "false"
       AI_REASONING_ENABLED: "true"
       MAX_RISK_PER_TRADE: "0.01"
       MAX_DAILY_LOSS: "0.03"
-
     ports:
-      - "8080:8080"
-      - "5900:5900"
-      - "6080:6080"
-
+      - "${APP_PORT:-8080}:8080"
+      - "127.0.0.1:${VNC_PORT:-5900}:5900"
+      - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
     depends_on:
-      postgres:
+      ai-service:
         condition: service_healthy
-
     volumes:
-      - ./logs:/app/logs
-      - ./data:/app/data
-      - ./output:/app/output
+      - investpro_logs:/app/logs
+      - investpro_data:/app/data
+      - investpro_output:/app/output
       - ./lib/ibkr:/app/lib/ibkr:ro
-
-    networks:
-      - investpro-network
-
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/6080"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
     restart: unless-stopped
 
 volumes:
-  postgres_data:
+  investpro_logs:
     driver: local
-
-networks:
-  investpro-network:
-    driver: bridge
+  investpro_data:
+    driver: local
+  investpro_output:
+    driver: local

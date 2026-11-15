@@ -140,6 +140,7 @@ import org.investpro.ui.tradingdesk.controllers.FundingController;
 import org.investpro.ui.tradingdesk.services.TradingDeskFundingService;
 import org.investpro.ui.tools.DataWindow;
 import org.investpro.ui.utils.CurrencyIconLoader;
+import org.investpro.ui.utils.UiBackgroundTasks;
 import org.investpro.utils.DraggableTab;
 import org.investpro.utils.ZoomDirection;
 import org.investpro.utils.CandleDataSupplier;
@@ -8390,7 +8391,7 @@ public class TradingDesk extends BorderPane {
 
         updateConnectionStatus();
         Exchange catalogExchange = exchange;
-        org.investpro.ui.utils.UiBackgroundTasks.marketData(() -> assetCatalog.refreshIfStale(catalogExchange))
+        UiBackgroundTasks.marketData(() -> assetCatalog.refreshIfStale(catalogExchange))
                 .thenCompose(java.util.function.Function.identity())
                 .exceptionally(exception -> {
                     log.warn("Asset catalog refresh failed for {}: {}", exchangeId.id(), rootMessage(exception));
