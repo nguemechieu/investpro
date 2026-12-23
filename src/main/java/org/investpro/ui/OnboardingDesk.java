@@ -1,5 +1,7 @@
 package org.investpro.ui;
 
+import org.investpro.config.ProductIdentity;
+
 import org.investpro.exchange.ibkr.IbkrExchange;
 
 import javafx.animation.*;
@@ -297,24 +299,24 @@ public class OnboardingDesk extends StackPane {
 
         try {
             Image backgroundImage = new Image(
-                    Objects.requireNonNull(getClass().getResourceAsStream("/images/Invest.png")));
+                    Objects.requireNonNull(getClass().getResourceAsStream("/" + ProductIdentity.BRAND_ICON_RESOURCE)));
             ImageView imageView = new ImageView(backgroundImage);
-            imageView.setFitWidth(390);
-            imageView.setFitHeight(390);
+            imageView.setFitWidth(232);
+            imageView.setFitHeight(232);
             imageView.setPreserveRatio(true);
             imageView.setSmooth(true);
             logoStage.getChildren().add(imageView);
         } catch (Exception e) {
             log.warn("Failed to load onboarding logo image", e);
-            Label fallbackLabel = new Label("InvestPro");
+            Label fallbackLabel = new Label("TA");
             fallbackLabel.setStyle("-fx-font-size: 48px; -fx-font-weight: 800; -fx-text-fill: " + ACCENT + ";");
             logoStage.getChildren().add(fallbackLabel);
         }
 
-        Label branding = new Label("InvestPro");
+        Label branding = new Label(ProductIdentity.NAME);
         branding.setStyle("-fx-font-size: 30px; -fx-font-weight: 800; -fx-text-fill: " + TEXT + ";");
 
-        Label tagline = new Label("Multi-venue trading workstation for research, automation, and execution.");
+        Label tagline = new Label(ProductIdentity.TAGLINE);
         tagline.setStyle("-fx-font-size: 13px; -fx-text-fill: " + MUTED + ";");
         tagline.setWrapText(true);
         tagline.setMaxWidth(420);
@@ -1287,7 +1289,7 @@ public class OnboardingDesk extends StackPane {
         Label title = new Label("Preparing Terminal");
         title.setStyle("-fx-text-fill: " + TEXT + "; -fx-font-size: 18px; -fx-font-weight: 900;");
 
-        Label subtitle = new Label("InvestPro is loading your workspace.");
+        Label subtitle = new Label(ProductIdentity.NAME + " is loading your workspace.");
         subtitle.setStyle("-fx-text-fill: " + MUTED + "; -fx-font-size: 12;");
 
         VBox overlay = new VBox(16, title, subtitle, overlayStatus, overlayProgress);

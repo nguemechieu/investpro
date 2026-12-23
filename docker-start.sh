@@ -2,13 +2,22 @@
 set -e
 
 echo "============================================================"
-echo "Starting InvestPro Desktop Runtime"
+echo "Starting TradeAdviser Professional Desktop Runtime"
 echo "============================================================"
 
 export DISPLAY="${DISPLAY:-:0}"
 export GEOMETRY="${GEOMETRY:-1530x840}"
 export DEPTH="${DEPTH:-24}"
-export VNC_PASSWORD="${VNC_PASSWORD:-investpro}"
+# Classic VNC authenticates only the first 8 bytes; this is local development only.
+if ! LC_ALL=C bash -c '[[ "${VNC_PASSWORD:-}" =~ ^[[:graph:]]{8}$ ]]'; then
+  echo "Set an explicit eight-character VNC password before starting the local UI." >&2
+  exit 1
+fi
+password_file=$(mktemp)
+chmod 0600 "$password_file"
+trap 'rm -f "$password_file"' EXIT
+printf "%s\n" "$VNC_PASSWORD" > "$password_file"
+unset VNC_PASSWORD
 export JAVA_OPTS="${JAVA_OPTS:--Xmx2g -Xms512m -Djava.awt.headless=false -Dglass.platform=gtk -Dprism.order=sw}"
 
 echo "DISPLAY=$DISPLAY"
@@ -16,16 +25,14 @@ echo "GEOMETRY=$GEOMETRY"
 echo "DEPTH=$DEPTH"
 
 mkdir -p /app/logs /app/data /app/output
-if [ ! -e /app/data/investpro_db.sql ]; then
-  cp /app/investpro_db.seed /app/data/investpro_db.sql
-fi
+/app/scripts/initialize-desktop-data.sh /app/data/investpro_db.sql
 
 # Clean up stale X11 lock files from previous runs
 rm -f /tmp/.X*-lock 2>/dev/null || true
 rm -f /tmp/.X11-unix/X* 2>/dev/null || true
 
 echo "Starting Xvfb..."
-Xvfb "$DISPLAY" -screen 0 "${GEOMETRY}x${DEPTH}" -ac +extension GLX +render -noreset \
+Xvfb "$DISPLAY" -screen 0 "${GEOMETRY}x${DEPTH}" -ac -nolisten tcp +extension GLX +render -noreset \
   >/app/logs/xvfb.log 2>/app/logs/xvfb.err.log &
 XVFB_PID=$!
 
@@ -57,7 +64,8 @@ x11vnc \
   -forever \
   -shared \
   -rfbport 5900 \
-  -passwd "$VNC_PASSWORD" \
+  -localhost \
+  -passwdfile "rm:$password_file" \
   -xkb \
   -noxdamage \
   -repeat \

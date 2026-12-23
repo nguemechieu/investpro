@@ -17,8 +17,8 @@ import lombok.EqualsAndHashCode;
 import lombok.extern.slf4j.Slf4j;
 import org.investpro.ai.AiAuditLogger;
 import org.investpro.config.AppConfig;
-import org.investpro.config.AppConfigKeys;
 import org.investpro.config.ProductionStartupValidator;
+import org.investpro.config.ProductIdentity;
 import org.investpro.persistence.repository.CurrencyRepository;
 import org.investpro.persistence.repository.OrderRepository;
 import org.investpro.persistence.repository.RepositoryFactory;
@@ -66,8 +66,8 @@ public class InvestPro extends Application {
     private static final double MIN_WIDTH = 1200;
     private static final double MIN_HEIGHT = 720;
 
-    private static final String APP_ICON_RESOURCE = "images/Invest.png";
-    private static final String APP_BACKGROUND_RESOURCE = "images/Invest.png";
+    private static final String APP_ICON_RESOURCE = ProductIdentity.BRAND_ICON_RESOURCE;
+    private static final String APP_BACKGROUND_RESOURCE = ProductIdentity.BRAND_ICON_RESOURCE;
     private static final String APP_CSS_RESOURCE = "css/app.css";
     private static final String COMPONENTS_CSS_RESOURCE = "css/components.css";
     private static final AtomicBoolean ERROR_DIALOG_SHOWING = new AtomicBoolean(false);
@@ -136,7 +136,7 @@ public class InvestPro extends Application {
             configurePrimaryStage();
             uiFreezeDetector.start();
             root.setCenter(new javafx.scene.layout.VBox(10, new javafx.scene.control.ProgressIndicator(),
-                    new javafx.scene.control.Label("Loading InvestPro services…")));
+                    new javafx.scene.control.Label("Loading " + ProductIdentity.NAME + " services…")));
             primaryStage.show();
             startupTask = org.investpro.core.concurrent.AppExecutors.submit(org.investpro.core.concurrent.AppExecutors.IO, () -> {
                 StrategyBootstrapper.initialize();
@@ -149,7 +149,7 @@ public class InvestPro extends Application {
             });
             startupTask.whenComplete((runtime, error) -> Platform.runLater(() -> {
                 if (closing) { if (runtime != null) runtime.close(); return; }
-                if (error != null) { showErrorAlert("Startup Error", "Failed to start InvestPro services.", error); return; }
+                if (error != null) { showErrorAlert("Startup Error", "Failed to start " + ProductIdentity.NAME + " services.", error); return; }
                 assistantRuntime = runtime; showOnboarding();
             }));
 
@@ -157,7 +157,7 @@ public class InvestPro extends Application {
 
         } catch (Exception exception) {
             log.error("Failed to start InvestPro", exception);
-            showErrorAlert("Startup Error", "Failed to start InvestPro.", exception);
+            showErrorAlert("Startup Error", "Failed to start " + ProductIdentity.NAME + ".", exception);
         }
     }
 
@@ -353,17 +353,7 @@ public class InvestPro extends Application {
     }
 
     private @NotNull String buildWindowTitle(@NotNull String section) {
-        String appName = AppConfig.get(AppConfigKeys.APP_NAME, "InvestPro");
-        String env = AppConfig.get(AppConfigKeys.APP_ENV, "development");
-        String defaultExchange = AppConfig.get(AppConfigKeys.DEFAULT_EXCHANGE, "OANDA");
-        String defaultMarket = AppConfig.get(AppConfigKeys.DEFAULT_MARKET_TYPE, "FOREX");
-
-        return "%s Desk | %s | %s/%s | %s".formatted(
-                appName,
-                section,
-                defaultExchange,
-                defaultMarket,
-                env.toUpperCase());
+        return ProductIdentity.windowTitle(section);
     }
 
     private void showErrorAlert(String title, String header, Throwable throwable) {
@@ -377,7 +367,7 @@ public class InvestPro extends Application {
             }
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle(title == null || title.isBlank() ? "InvestPro Error" : title);
+            alert.setTitle(title == null || title.isBlank() ? ProductIdentity.NAME + " Error" : title);
             alert.setHeaderText(header == null || header.isBlank() ? "An error occurred." : header);
             alert.setContentText(errorMessage(throwable));
 

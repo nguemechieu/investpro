@@ -1,18 +1,40 @@
-name: Upload coverage reports to Codecov
+name: Upload verified Java coverage to Codecov
 
 on:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows: ["Java CI with Maven"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   upload-coverage:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout verified revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
 
-      - name: Upload coverage reports to Codecov
+      - name: Download coverage from that exact run
+        uses: actions/download-artifact@v4
+        with:
+          name: java-test-coverage-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: target
+
+      - name: Verify report before upload
+        run: python3 tools/verify_jacoco.py target/site/jacoco/jacoco.xml
+
+      - name: Upload coverage report
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco/jacoco.xml
+          fail_ci_if_error: true

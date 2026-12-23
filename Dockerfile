@@ -12,7 +12,6 @@ COPY pom.xml ./
 RUN --mount=type=cache,target=/root/.m2 \
     mvn -B -ntp -DskipTests dependency:go-offline
 COPY src ./src
-COPY lib ./lib
 RUN --mount=type=cache,target=/root/.m2 \
     mvn -B -ntp -Dmaven.test.skip=true package
 
@@ -40,11 +39,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && install -d --owner=app --group=app /app/data /app/logs /app/output /app/scripts /app/lib
 COPY --from=build --chown=app:app /build/target/*.jar /app/investpro.jar
 COPY --from=build --chown=app:app /build/target/lib/ /app/lib/
-COPY --chown=app:app investpro_db.sql /app/investpro_db.seed
 COPY --chown=app:app docker-start.sh /app/scripts/docker-start.sh
+COPY --chown=app:app scripts/initialize-desktop-data.sh /app/scripts/initialize-desktop-data.sh
 RUN ln -s /app/data/investpro_db.sql /app/investpro_db.sql \
     && sed -i 's/\r$//' /app/scripts/docker-start.sh \
-    && chmod 0555 /app/scripts/docker-start.sh
+    && chmod 0555 /app/scripts/docker-start.sh /app/scripts/initialize-desktop-data.sh
 USER app:app
 EXPOSE 5900 6080 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \

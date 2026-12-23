@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.MissingNode;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -61,8 +62,8 @@ import java.util.function.Supplier;
  * <ul>
  *   <li>Only private chats from users listed in {@code TELEGRAM_ALLOWED_USER_IDS} are served.</li>
  *   <li>Every reply goes to the chat the message came from.</li>
- *   <li>The notification target is either the configured {@code TELEGRAM_CHAT_ID} (if it is an
- *       allowed user's private chat) or the first authorized chat seen in an update.</li>
+ *   <li>The notification target is an authorized private chat observed in an API update;
+ *       a configured preference only restricts which observed chat may be selected.</li>
  *   <li>The AI assistant can never issue {@code /confirm}; the human must type it.</li>
  *   <li>The bot token is redacted from log output.</li>
  * </ul>
@@ -96,15 +97,22 @@ public class TelegramNotifier {
     private final HttpClient httpClient;
     private final InvestorAssistantService assistantService;
 
-    // Notification target. Only ever set from authorized updates (or validated configuration).
+    // Only an observed, authorized sender/chat pair may become a notification target.
+    @Setter(AccessLevel.NONE)
     private volatile String preferredChatId = "";
-    private volatile String discoveredChatId;
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private volatile ObservedNotificationTarget notificationTarget;
+    private record ObservedNotificationTarget(String user, String chat, String username) { }
     private volatile long lastUpdateId = -1L;
 
     // Multi-user support
     private final Map<String, UserContext> userContexts = new ConcurrentHashMap<>();
     private final Set<String> allowedUsers = ConcurrentHashMap.newKeySet();
     private final Set<String> allowedChats = ConcurrentHashMap.newKeySet();
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private boolean chatRestrictionConfigured;
     private final Set<String> pendingConversations = ConcurrentHashMap.newKeySet();
     private final ThreadPoolExecutor questionWorkers = new ThreadPoolExecutor(4, 4, 0, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(32), runnable -> {
@@ -216,14 +224,23 @@ public class TelegramNotifier {
         return chatIds;
     }
 
-    private Optional<String> currentTarget() {
-        String discovered = discoveredChatId;
-        if (isValidChatId(discovered)) return Optional.of(discovered);
-        // In a private chat the chat id equals the user id, so a configured numeric
-        // target that belongs to an allowed user can be trusted without waiting for an update.
-        String preferred = preferredChatId;
-        if (isValidChatId(preferred) && allowedUsers.contains(preferred)) return Optional.of(preferred);
-        return Optional.empty();
+    private synchronized Optional<String> currentTarget() {
+        ObservedNotificationTarget target = notificationTarget;
+        if (target == null || !isAuthorized(target.user(), target.chat(), "private")
+                || !matchesPreferred(target.chat(), target.username())) {
+            return Optional.empty();
+        }
+        return Optional.of(target.chat());
+    }
+
+    /** Compatibility read accessor; there is deliberately no direct discovery setter. */
+    public String getDiscoveredChatId() {
+        return currentTarget().orElse(null);
+    }
+
+    public synchronized void setPreferredChatId(String preference) {
+        preferredChatId = Objects.toString(preference, "").trim();
+        notificationTarget = null;
     }
 
     private Optional<String> resolveTargetChatId() {
@@ -682,13 +699,15 @@ public class TelegramNotifier {
     }
 
     /** Loads the allow-lists, notification target and model from properties or environment. */
-    public void configureRemoteAccess(Properties config) {
+    public synchronized void configureRemoteAccess(Properties config) {
         allowedUsers.clear();
         allowedChats.clear();
         addIds(allowedUsers, remoteSetting(config, "telegram.allowed_user_ids", "TELEGRAM_ALLOWED_USER_IDS"));
-        addIds(allowedChats, remoteSetting(config, "telegram.allowed_chat_ids", "TELEGRAM_ALLOWED_CHAT_IDS"));
+        String chatRestriction = remoteSetting(config, "telegram.allowed_chat_ids", "TELEGRAM_ALLOWED_CHAT_IDS");
+        chatRestrictionConfigured = !chatRestriction.isBlank();
+        addIds(allowedChats, chatRestriction);
         preferredChatId = remoteSetting(config, "telegram.chat_id", "TELEGRAM_CHAT_ID").trim();
-        discoveredChatId = null;
+        notificationTarget = null;
         String model = remoteSetting(config, "telegram.openai_model", "TELEGRAM_OPENAI_MODEL");
         openaiModel = model.isBlank() ? DEFAULT_MODEL : model;
         if (allowedUsers.isEmpty()) {
@@ -711,9 +730,9 @@ public class TelegramNotifier {
                 .forEach(target::add);
     }
 
-    boolean isAuthorized(String user, String chat, String chatType) {
+    synchronized boolean isAuthorized(String user, String chat, String chatType) {
         return isValidChatId(chat) && "private".equals(chatType) && allowedUsers.contains(user)
-                && (allowedChats.isEmpty() || allowedChats.contains(chat));
+                && (!chatRestrictionConfigured || allowedChats.contains(chat));
     }
 
     // ------------------------------------------------------------------------------------
@@ -797,7 +816,7 @@ public class TelegramNotifier {
         String chatType = message.path("chat").path("type").asText("");
         if (!isAuthorized(user, chat, chatType)) return; // unauthorized senders are ignored silently
 
-        adoptNotificationTarget(chat, message.path("chat").path("username").asText(""));
+        adoptNotificationTarget(user, chat, message.path("chat").path("username").asText(""));
 
         String text = message.path("text").asText("");
         if (text.isBlank()) return;
@@ -839,15 +858,17 @@ public class TelegramNotifier {
         }
     }
 
-    /** Called only for authorized, non-bot, private-chat messages. */
-    private void adoptNotificationTarget(String chat, String username) {
+    private boolean matchesPreferred(String chat, String username) {
         String preferred = preferredChatId;
-        boolean matchesPreferred = preferred.isBlank()
-                || preferred.equals(chat)
+        return preferred.isBlank() || preferred.equals(chat)
                 || (!username.isBlank() && preferred.equals("@" + username));
-        if (!matchesPreferred) return;
-        if (discoveredChatId == null || !preferred.isBlank()) {
-            discoveredChatId = chat;
+    }
+
+    /** Called only for non-bot private messages; recheck the current allow-lists. */
+    private synchronized void adoptNotificationTarget(String user, String chat, String username) {
+        if (!isAuthorized(user, chat, "private") || !matchesPreferred(chat, username)) return;
+        if (notificationTarget == null || !preferredChatId.isBlank()) {
+            notificationTarget = new ObservedNotificationTarget(user, chat, username);
         }
     }
 

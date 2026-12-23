@@ -188,6 +188,47 @@ class TelegramRemoteDeskTest {
         assertNull(bot.getChatId()); // Configuration selects a preference; the API must verify the chat.
     }
 
+
+    @Test
+    void preferredTargetNeedsObservedAuthorizedPrivateUpdateAndRevocationClearsIt() throws Exception {
+        var bot = new TelegramNotifier("");
+        var config = new Properties();
+        config.setProperty("TELEGRAM_ALLOWED_USER_IDS", "123");
+        config.setProperty("TELEGRAM_ALLOWED_CHAT_IDS", "900");
+        config.setProperty("TELEGRAM_CHAT_ID", "900");
+        bot.configureRemoteAccess(config);
+        try {
+            assertNull(bot.getChatId()); // a configured value is not a verified private chat
+            bot.processUpdates(new ObjectMapper().readTree("""
+                    {"ok":true,"result":[
+                    {"update_id":1,"message":{"from":{"id":456},"chat":{"id":900,"type":"private"}}},
+                    {"update_id":2,"message":{"from":{"id":123},"chat":{"id":900,"type":"group"}}},
+                    {"update_id":3,"message":{"from":{"id":123},"chat":{"id":901,"type":"private"}}}]}
+                    """));
+            assertNull(bot.getChatId());
+            assertFalse(bot.hasTargetChat());
+            bot.processUpdates(new ObjectMapper().readTree("""
+                    {"ok":true,"result":[
+                    {"update_id":4,"message":{"from":{"id":123},"chat":{"id":900,"type":"private"}}}]}
+                    """));
+            assertEquals("900", bot.getChatId());
+            assertEquals("900", bot.getDiscoveredChatId());
+            config.setProperty("TELEGRAM_ALLOWED_USER_IDS", "456");
+            bot.configureRemoteAccess(config);
+            assertNull(bot.getChatId());
+            assertFalse(bot.hasTargetChat());
+            bot.setPreferredChatId("900");
+            assertNull(bot.getChatId());
+            config.setProperty("TELEGRAM_ALLOWED_USER_IDS", "123");
+            config.setProperty("TELEGRAM_ALLOWED_CHAT_IDS", "invalid-chat-list");
+            bot.configureRemoteAccess(config);
+            assertFalse(bot.isAuthorized("123", "900", "private"));
+            assertNull(bot.getChatId());
+        } finally {
+            bot.close();
+        }
+    }
+
     @Test
     @SuppressWarnings("unchecked")
     void discoveryAnswersQuestionsInsteadOfDiscardingThemAndDoesNotReplay() throws Exception {
