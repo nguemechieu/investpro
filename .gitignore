@@ -62,3 +62,8 @@ data/historical/*_*_*_*_*.json
 /lib/ibkr/
 /output/ibkr-sdk/
 /output/ibkr-sdk-install/
+
+# Developer-specific runtime configuration; use a sanitized template.
+.env
+.env.*
+!.env.example

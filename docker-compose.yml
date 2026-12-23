@@ -25,7 +25,7 @@ services:
       - path: .env
         required: false
     environment:
-      APP_NAME: InvestPro
+      APP_NAME: TradeAdviser Professional
       APP_ENV: docker
       APP_DEBUG: "false"
       APP_TIMEZONE: America/New_York
@@ -35,7 +35,7 @@ services:
       DISPLAY: ":0"
       GEOMETRY: 1530x840
       DEPTH: "24"
-      VNC_PASSWORD: ${VNC_PASSWORD:?Set VNC_PASSWORD in .env}
+      VNC_PASSWORD: "${VNC_PASSWORD:?Set a local eight-character VNC password}"
       JAVA_OPTS: "-Xmx2g -Xms512m -Djava.awt.headless=false -Dprism.order=sw -Dprism.verbose=false"
       DEFAULT_EXCHANGE: OANDA
       DEFAULT_MARKET_TYPE: FOREX
@@ -46,8 +46,7 @@ services:
       MAX_RISK_PER_TRADE: "0.01"
       MAX_DAILY_LOSS: "0.03"
     ports:
-      - "${APP_PORT:-8080}:8080"
-      - "127.0.0.1:${VNC_PORT:-5900}:5900"
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
       - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
     depends_on:
       ai-service:

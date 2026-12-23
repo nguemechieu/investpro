@@ -1,5 +1,7 @@
 package org.investpro.ui;
 
+import org.investpro.config.ProductIdentity;
+
 import javafx.application.Platform;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -1046,12 +1048,12 @@ public class TradingDesk extends BorderPane {
                 menuItem("Keyboard Shortcuts", new KeyCodeCombination(KeyCode.K, KeyCombination.CONTROL_DOWN),
                         this::showKeyboardShortcuts),
                 menuItem(t("menu.helpItem"), new KeyCodeCombination(KeyCode.F1),
-                        () -> showInfo("Help", "InvestPro Help — F5 refreshes data, Ctrl+` toggles terminal.")),
+                        () -> showInfo("Help", ProductIdentity.NAME + " Help — F5 refreshes data, Ctrl+` toggles terminal.")),
                 new SeparatorMenuItem(),
                 menuItem("License Management", null, this::openLicenseManagement),
                 new SeparatorMenuItem(),
-                menuItem(t("menu.about"), null, () -> showInfo("About InvestPro",
-                        "InvestPro Terminal\nProfessional Trading Desk\nVersion: 1.0.0\nDeveloper: NOEL NGUEMECHIEU")));
+                menuItem(t("menu.about"), null, () -> showInfo("About " + ProductIdentity.NAME,
+                        ProductIdentity.about())));
 
         Menu languageMenu = createLanguageMenu();
 
@@ -1244,7 +1246,7 @@ public class TradingDesk extends BorderPane {
 
         createCompactCombo(orderTypeSelector, 92, "Order Type");
 
-        Label brand = new Label("InvestPro Terminal");
+        Label brand = new Label(ProductIdentity.NAME);
         brand.getStyleClass().addAll("terminal-brand", "mt5-brand");
 
         Button newOrderButton = createToolbarButton("New Order", "Open order ticket");
@@ -1514,7 +1516,7 @@ public class TradingDesk extends BorderPane {
     }
 
     private @NotNull Label createTerminalStatusChip() {
-        Label label = new Label("InvestPro Terminal");
+        Label label = new Label(ProductIdentity.NAME);
         label.getStyleClass().addAll("mt5-status-chip", "terminal-label");
         return label;
     }
@@ -11649,7 +11651,7 @@ public class TradingDesk extends BorderPane {
         guideContent.setPadding(new Insets(16));
         guideContent.setStyle("-fx-background-color: #1a1a2e;");
 
-        Label title = new Label("InvestPro User Guide");
+        Label title = new Label(ProductIdentity.NAME + " User Guide");
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #ffffff;");
 
         TextArea guide = new TextArea(

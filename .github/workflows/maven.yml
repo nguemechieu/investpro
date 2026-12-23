@@ -3,16 +3,28 @@ name: Java CI with Maven
 on:
   push:
     branches: [ "main" ]
+    tags: [ 'v*.*.*' ]
   pull_request:
     branches: [ "main" ]
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      APP_ENV: test
+      DEFAULT_ACCOUNT_MODE: PAPER
+      AUTO_TRADING_ENABLED: "false"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up JDK 27
         uses: actions/setup-java@v4
@@ -21,8 +33,39 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Make mvnw executable
-        run: chmod +x mvnw
+      - name: Prepare isolated tests
+        run: |
+          # Do not load checkout-local runtime credentials into the test process.
+          rm -f .env .env.docker
+          chmod +x mvnw
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgtk-3-0 libasound2t64
+          bash -n docker-start.sh
+          bash -n scripts/initialize-desktop-data.sh
+          bash scripts/test-desktop-data-init.sh
+          python3 -m unittest discover -s tools -p 'test_*.py'
 
-      - name: Build with Maven
-        run: ./mvnw -B -DskipTests package --file pom.xml
+      - name: Run complete Java tests and coverage gate
+        run: xvfb-run -a ./mvnw -B -ntp verify --file pom.xml
+
+      - name: Report coverage even if tests or gate failed
+        if: always()
+        run: |
+          if test -s target/jacoco.exec && ! test -s target/site/jacoco/jacoco.xml; then
+            ./mvnw -B -ntp jacoco:report --file pom.xml
+          fi
+
+      - name: Require actual aggregate coverage
+        if: always()
+        run: python3 tools/verify_jacoco.py target/site/jacoco/jacoco.xml
+
+      - name: Upload test and coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-test-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/jacoco.xml
+            target/site/jacoco/index.html
+          if-no-files-found: warn
